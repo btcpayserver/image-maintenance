@@ -20,10 +20,14 @@ so they read [AGENTS.md](AGENTS.md), not directly from a submodule.
 | --- | --- | --- |
 | `btcpayserver/lnd` | [lnd](https://github.com/btcpayserver/lnd) | [LND](docs/lnd.md) |
 | `btcpayserver/lightning` | [lightning](https://github.com/btcpayserver/lightning) | [Core Lightning](docs/lightning.md) |
+| `btcpayserver/docker-gen` | [docker-gen](https://github.com/btcpayserver/docker-gen) | [Nginx toolchain](docs/nginx-toolchain.md) |
+| `btcpayserver/letsencrypt-nginx-proxy-companion` | [docker-letsencrypt-nginx-proxy-companion](https://github.com/btcpayserver/docker-letsencrypt-nginx-proxy-companion) | [Nginx toolchain](docs/nginx-toolchain.md) |
 
 Read [shared conventions](docs/conventions.md) first. Submodules pin published
 source snapshots, not necessarily their forks' default branches or the versions
 currently deployed by BTCPay Server.
+Docker-gen and ACME companion currently use separate clones rather than pinned
+submodules; their procedure documents setup and their different release rules.
 Local `upstream` remotes are not copied by cloning; each procedure shows how to
 configure them. Do not use `git submodule update --remote` to choose a release.
 

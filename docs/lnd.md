@@ -129,7 +129,6 @@ Follow the [shared downstream process](conventions.md#downstream-updates) using:
 
 - Library: `lnd` and `lnd_dest` in `tests/docker-compose.yml`.
 - Core: `merchant_lnd` and `customer_lnd` in each shared Compose path.
-- Deployment: `docker-compose-generator/docker-fragments/bitcoin-lnd.yml`.
 
 ## 6. Maintain master
 

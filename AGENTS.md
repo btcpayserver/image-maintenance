@@ -5,6 +5,8 @@ and the relevant procedure before changing a fork:
 
 - [LND](docs/lnd.md): `submodules/lnd`
 - [Core Lightning](docs/lightning.md): `submodules/lightning`
+- [Docker-gen and ACME companion](docs/nginx-toolchain.md): Separate fork clones
+  as described in the procedure
 
 This repository owns maintenance instructions and helper scripts. Forks own
 product patches, Dockerfiles, entrypoints, tests and publishing workflows. Do not

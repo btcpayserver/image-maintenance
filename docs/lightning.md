@@ -113,4 +113,3 @@ Follow the [shared downstream process](conventions.md#downstream-updates) using:
 
 - Library: `lightningd` and `lightningd_dest` in `tests/docker-compose.yml`.
 - Core: `merchant_lightningd` and `customer_lightningd` in each shared Compose path.
-- Deployment: `docker-compose-generator/docker-fragments/bitcoin-clightning.yml`.

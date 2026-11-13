@@ -16,6 +16,12 @@
 
 ## Select the upstream release
 
+The helper project names, `basedon-*` naming, release commands and Library/Core
+rollout below apply to LND and Core Lightning. For Docker-gen and ACME companion,
+use the [nginx-toolchain procedure](nginx-toolchain.md) for release selection,
+tag naming and publishing. The shared safety, patch-review,
+approval and failure-recovery rules still apply.
+
 Use GitHub's latest published release for the upstream repository, queried with
 `bash scripts/check.sh latest <project>`. The helper uses `gh release view`
 without a tag and prints only the selected tag, ready for command substitution.
@@ -135,28 +141,11 @@ Proceed in this order:
    `BTCPayServer.Tests/docker-compose.yml`, `docker-compose.altcoins.yml`,
    `docker-compose.mutinynet.yml`, and `docker-compose.testnet.yml`. Open the
    core integration PR, linking the library PR and published source/image.
-3. **btcpayserver-docker**: Only after both integration suites pass, update the
-   project's deployment fragment and prepare the deployment PR as described below.
 
-The project guides identify service names and deployment fragments. Keep exact
+The project guides identify service names. Keep exact
 revision/RC/test suffixes in every image reference; do not accidentally promote
 test candidates to production. Core CI currently exercises regtest through the
 altcoins Compose file, not all four environments; do not claim broader coverage.
-
-For the deployment PR:
-
-- Follow btcpayserver-docker's
-  [AGENTS.md](https://github.com/btcpayserver/btcpayserver-docker/blob/master/AGENTS.md)
-  and PR skill. Regenerate `contrib/build-all-images.sh` and
-  `docs/supported-images.md` with `contrib/DockerFileBuildHelper/update-repo.sh`;
-  do not hand-edit generated sections or run the generated build-all script.
-   Update verified source mappings only when needed.
-- Open ready for review, link both integration PRs and related release notes,
-  and request release-maintainer review (`@rockstardev` for LND,
-  `@NicolasDorier` for Core Lightning).
-  Require Docker repository CI too.
-- Never run `.github/scripts/test-install.sh` on a development machine: it removes
-  the host Docker installation and belongs on disposable CI runners.
 
 No step grants automatic merge or deployment authority. After the project's
 release-history maintenance, restore the original submodule pin unless proposing
@@ -167,9 +156,6 @@ a reviewed pin update to verified published source. Never pin an unmerged PR tip
 - **Library and Core:** Keep the description to one brief sentence, such as
   "Bump the LND test images to `v0.21.6-beta-1`." Do not explain the rollout or
   cross-link the other PRs.
-- **btcpayserver-docker:** State the new image version and what it brings users.
-  Keep it to the point, without tests, validation or CI commentary. Links to the
-  Library/Core PRs and related release notes or fixes are welcome.
 - **image-maintenance:** Briefly state the pin update and link the downstream PRs.
 
 Keep required validation evidence in the coordinating release issue or comments,
