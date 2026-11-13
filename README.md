@@ -26,8 +26,6 @@ so they read [AGENTS.md](AGENTS.md), not directly from a submodule.
 Read [shared conventions](docs/conventions.md) first. Submodules pin published
 source snapshots, not necessarily their forks' default branches or the versions
 currently deployed by BTCPay Server.
-Docker-gen and ACME companion currently use separate clones rather than pinned
-submodules; their procedure documents setup and their different release rules.
 Local `upstream` remotes are not copied by cloning; each procedure shows how to
 configure them. Do not use `git submodule update --remote` to choose a release.
 

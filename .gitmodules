@@ -4,3 +4,9 @@
 [submodule "submodules/lightning"]
 	path = submodules/lightning
 	url = git@github.com:btcpayserver/lightning.git
+[submodule "submodules/docker-gen"]
+	path = submodules/docker-gen
+	url = git@github.com:btcpayserver/docker-gen.git
+[submodule "submodules/docker-letsencrypt-nginx-proxy-companion"]
+	path = submodules/docker-letsencrypt-nginx-proxy-companion
+	url = git@github.com:btcpayserver/docker-letsencrypt-nginx-proxy-companion.git

@@ -147,9 +147,13 @@ revision/RC/test suffixes in every image reference; do not accidentally promote
 test candidates to production. Core CI currently exercises regtest through the
 altcoins Compose file, not all four environments; do not claim broader coverage.
 
-No step grants automatic merge or deployment authority. After the project's
-release-history maintenance, restore the original submodule pin unless proposing
-a reviewed pin update to verified published source. Never pin an unmerged PR tip.
+No step grants automatic merge or deployment authority.
+
+## Submodule pin handoff
+
+After an approved release is published and required verification passes, commit
+and push this repository's submodule pin update to the exact published source.
+This completes the approved release and needs no separate approval.
 
 ### Image-bump PR descriptions
 

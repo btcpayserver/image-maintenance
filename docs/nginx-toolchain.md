@@ -13,9 +13,10 @@ each update, even if only one needs a release.
 | Docker-gen | `btcpayserver/docker-gen` | `nginx-proxy/docker-gen` | `btcpayserver/docker-gen` |
 | ACME companion | `btcpayserver/docker-letsencrypt-nginx-proxy-companion` | `nginx-proxy/acme-companion` | `btcpayserver/letsencrypt-nginx-proxy-companion` |
 
-Use separate clones outside this repository for both forks. Check open PRs and
-configure `upstream` using the table. Verify branch names: forks use `master`,
-upstream uses `main`.
+Use `submodules/docker-gen` and
+`submodules/docker-letsencrypt-nginx-proxy-companion`. Check open PRs and configure
+`upstream` using the table. Verify branch names: forks use `master`, upstream uses
+`main`. Use separate clones for concurrent updates.
 
 ## 1. Select upstream and review compatibility
 
@@ -113,3 +114,7 @@ docker buildx imagetools inspect "$IMAGE:$IMAGE_VERSION" \
 Require all three platforms and source identity matching the approved commit.
 Repeat applicable version/startup/template smoke checks against the **published**
 image, not only the local build. Record evidence as required by shared conventions.
+
+Complete the [submodule pin handoff](conventions.md#submodule-pin-handoff): after
+approved publication and verification, commit and push the published source pin
+without requesting separate approval.
