@@ -1,7 +1,7 @@
 # Updating Docker-gen and ACME companion
 
-Read [shared conventions](conventions.md). This guide supplies the nginx-specific
-release rules; shared safety, approval and failure-recovery rules still apply.
+Read [shared conventions](conventions.md); use this guide's release rules for
+these images.
 
 Treat these images as a coupled nginx toolchain. Review both upstreams during
 each update, even if only one needs a release.
@@ -13,12 +13,9 @@ each update, even if only one needs a release.
 | Docker-gen | `btcpayserver/docker-gen` | `nginx-proxy/docker-gen` | `btcpayserver/docker-gen` |
 | ACME companion | `btcpayserver/docker-letsencrypt-nginx-proxy-companion` | `nginx-proxy/acme-companion` | `btcpayserver/letsencrypt-nginx-proxy-companion` |
 
-Use separate clones outside this repository for both forks.
-Start agents from this repository root;
-keep maintenance instructions here, not in the forks.
-
-Complete shared preparation checks and check open PRs. Configure `upstream`
-using the table. Verify branch names: forks use `master`, upstream uses `main`.
+Use separate clones outside this repository for both forks. Check open PRs and
+configure `upstream` using the table. Verify branch names: forks use `master`,
+upstream uses `main`.
 
 ## 1. Select upstream and review compatibility
 
@@ -30,9 +27,8 @@ git check-ref-format "refs/tags/$UPSTREAM_TAG"
 gh release view "$UPSTREAM_TAG" --repo "$UPSTREAM"
 ```
 
-Stop on lookup failure; do not use unreleased `main` or prereleases unless
-requested. Compare against published fork images. Read every
-intervening release's notes and migration guidance.
+Compare against published fork images and read every intervening release's notes
+and migration guidance.
 
 In the fork clone, fetch origin and the selected upstream tag, verifying its
 peeled commit against the authoritative remote:
@@ -43,17 +39,13 @@ git fetch --no-tags upstream "refs/tags/$UPSTREAM_TAG:refs/tags/$UPSTREAM_TAG"
 git ls-remote upstream "refs/tags/$UPSTREAM_TAG" "refs/tags/$UPSTREAM_TAG^{}"
 ```
 
-Fetch upstream history as needed. Inventory the published patch set and later
-maintenance fixes, recording verified previous upstream and image tags.
+Fetch upstream history as needed for the shared patch inventory.
 
-Review changes to environment variables, arguments, defaults, ports, health
-checks, paths, users, permissions, persistent volumes, certificate state,
-architecture support and rollback safety. In particular:
+Image-specific compatibility requirements:
 
-- BTCPay runs plain nginx, a separate Docker-gen container and custom nginx/Tor
-  templates, not the complete upstream nginx-proxy image. Preserve Docker-gen's
-  `read` and `coalesceempty` functions and suppression of empty `groupByMulti`
-  keys until **all** consuming templates migrate to verified upstream equivalents.
+- Preserve Docker-gen's `read` and `coalesceempty` functions and suppression of
+  empty `groupByMulti` keys. Removing them requires a separately approved
+  consumer migration.
 - Check acme.sh certificate-state compatibility and document unsafe rollback
   paths between the deployed and proposed versions.
 
@@ -71,11 +63,9 @@ git rebase --onto "$UPSTREAM_TAG" "$MERGE_BASE"
 
 Set `PROJECT` to `docker-gen` or `acme-companion` and `MERGE_BASE` to the reviewed
 commit. Retain only necessary BTCPay patches; exclude maintenance instructions.
-Before dropping compatibility functions, migrate and test every consuming template.
 
-Compare old/new patches with `git range-diff`, inspect conflict resolutions and
-run `git diff --check`. Add or update regression tests for every retained BTCPay
-patch, run the current upstream test suite, and build the Alpine image locally
+Complete shared patch review. Add or update regression tests for retained BTCPay
+patches, run the upstream test suite, and build the Alpine image locally
 (`Dockerfile.alpine` for Docker-gen; inspect the companion's current `Dockerfile`).
 
 Use regression fixtures to exercise template compatibility functions and empty
@@ -93,20 +83,15 @@ Review `.github/workflows/build-publish.yml` and test workflows after the rebase
   preparation validation cannot log in or publish: branch pushes and manual
   dispatch can trigger publication, not just tags.
 
-Record test results, exact source SHA and workflow review in the coordinating
-issue or PR comments. Review checks and inline findings before release approval.
-
 ## 3. Approved publication
 
 Use `<upstream-version>-1`, incrementing the BTCPay revision for another build,
 not `basedon-*`. Match workflow triggers (companion: `v*`; Docker-gen: `*.*.*`)
 and inspect metadata output for the exact image tag and aliases. Semver metadata
-can strip a leading `v`. Check Git and registry availability; never reuse a
-published version.
+can strip a leading `v`. Check Git and registry availability, including aliases.
 
-Obtain explicit approval for publication and any `master` rewrite. Agree on the
-integration strategy with the maintainer; if rebasing shared history, record the
-reviewed remote SHA and use
+Agree on the integration strategy with the maintainer. Publication and `master`
+rewrites require approval; for a rewrite, record the reviewed remote SHA and use
 `--force-with-lease=refs/heads/master:<reviewed-old-sha>`.
 
 After approval, verify remote `master` equals the tested source, create an
@@ -127,7 +112,4 @@ docker buildx imagetools inspect "$IMAGE:$IMAGE_VERSION" \
 
 Require all three platforms and source identity matching the approved commit.
 Repeat applicable version/startup/template smoke checks against the **published**
-image, not only the local build. Record workflow URLs, source/tag correspondence,
-index and platform digests, and test evidence.
-
-Restore borrowed working copies without discarding others' changes.
+image, not only the local build. Record evidence as required by shared conventions.
