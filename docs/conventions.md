@@ -69,6 +69,13 @@ When reviewing the previous release, record its verified upstream tag in
 Use those variables in patch comparisons. Do not assume the latter is simply
 `basedon-$PREVIOUS_UPSTREAM_TAG`: an image revision may have an additional suffix.
 
+### Preparation PR summaries
+
+For fork preparation PRs, include a brief overview of the upstream update:
+the version change and noteworthy features, fixes or compatibility changes,
+not just a version bump. Link the authoritative upstream release notes for
+more details.
+
 ## Publication
 
 Preparing a PR is not authorization to publish, merge, force-push shared branches,
