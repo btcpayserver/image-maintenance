@@ -53,6 +53,12 @@ upstream tag and peeled commit before preparing patches.
 - Compare the old and new patch sets with `git range-diff`, inspect upstream
   conflict resolutions, and run `git diff --check`. Do not introduce unrelated
   formatting or cleanup. Do not blindly replay historical instruction files.
+- Minimize divergence from upstream, including publishing and test workflows.
+  Preserve upstream workflow structure and manual publication where compatible
+  with the fork's image targets and release safety requirements. Prefer minimal
+  trigger/guard adaptations over disabling or redesigning workflows. Do not add
+  maintenance-branch CI solely to validate a preparation; use existing tests and
+  local validation without weakening the required release checks.
 - LND may refresh its consolidated overlay; Core Lightning keeps its functional
   patches separate and ordered. Do not impose a common history rewrite strategy.
 - Exclude historical agent instructions and maintenance documentation now owned
