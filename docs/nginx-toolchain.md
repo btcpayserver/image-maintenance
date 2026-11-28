@@ -91,9 +91,38 @@ not `basedon-*`. Match workflow triggers (companion: `v*`; Docker-gen: `*.*.*`)
 and inspect metadata output for the exact image tag and aliases. Semver metadata
 can strip a leading `v`. Check Git and registry availability, including aliases.
 
-Agree on the integration strategy with the maintainer. Publication and `master`
-rewrites require approval; for a rewrite, record the reviewed remote SHA and use
-`--force-with-lease=refs/heads/master:<reviewed-old-sha>`.
+### Integrate the reviewed source
+
+A rebased preparation PR is a review artifact, not necessarily an ordinary
+merge-ready PR: it may conflict with the old `master` history. Such conflicts or
+missing PR checks do not by themselves require merging upstream into the fork
+or adding CI. Record the exact tested preparation SHA and validation evidence
+in the PR.
+
+Agree on the integration strategy with the maintainer. A lease-protected
+replacement of `master` preserves the reviewed rebased patch stack; a
+merge-preserving alternative needs separate preparation and validation of its
+resulting source. Preparing or approving a PR does not authorize either
+integration or publication: obtain explicit approval for each applicable action.
+
+For an approved rewrite, set `SOURCE` to the exact approved tested preparation
+SHA and `REVIEWED_OLD_SHA` to the recorded remote `master` SHA. Recheck the remote
+tip, then push only the approved source:
+
+```bash
+(
+  set -eu
+  test "$(git ls-remote origin refs/heads/master | cut -f1)" = "$REVIEWED_OLD_SHA"
+  git push "--force-with-lease=refs/heads/master:$REVIEWED_OLD_SHA" \
+    origin "$SOURCE:refs/heads/master"
+  test "$(git ls-remote origin refs/heads/master | cut -f1)" = "$SOURCE"
+)
+```
+
+If the remote tip changed, stop and review it; do not refresh the lease blindly.
+Do not use the PR merge button as a substitute for the approved rewrite.
+
+### Publish the exact integrated source
 
 After approval, verify remote `master` equals the tested source, create an
 annotated release tag at that exact commit, verify its peeled target, and push
